@@ -1,2 +1,2 @@
-1. Try to keep things related to syntax parsing in a single place and reuse them wherever it's possible (see #89)
+1. Try to keep things related to syntax parsing in a single place and reuse them wherever it's possible (see [#89](https://github.com/rexim/Morganey/issues/89))
 2. ...
