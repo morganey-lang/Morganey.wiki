@@ -55,22 +55,3 @@ binding-value1)
 ```
 
 and reduces it. The result of reduction is interpreted as the one of the Church encoded structures and printed on the standard output accordingly.
-
-## REPL
-
-REPL allows the user to input loadings, bindings and free terms. REPL keeps track of all the available bindings in the global context. When a binding or a loading is entered the REPL updates its global context with the new available bindings. Each time the user enters a free term to reduce the REPL contructs the following term
-
-```morganey
-((\binding-var1 .
-((\binding-var2 .
-((\binding-var3 .
-<...>
-((\input . <user-entered-term>) <input-stream>)
-<...>
-)
-binding-value3))
-binding-value2))
-binding-value1)
-```
-
-and reduces it. The result of reduction is interpreted as the one of the Church encoded structures and printed on the standard output accordingly. Then the REPL waits for the next command.
