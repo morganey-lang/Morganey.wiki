@@ -55,3 +55,24 @@ binding-value1)
 ```
 
 and reduces it. The result of reduction is interpreted as the one of the Church encoded structures and printed on the standard output accordingly.
+
+## Usage
+
+- `input.txt`
+```
+a
+```
+
+- `main.morganey`
+```
+load prelude
+
+main := (\input . ((PLUS input) 2))
+```
+
+Execute with
+```
+$ sbt "run exe main.morganey"
+string: c
+$
+```
