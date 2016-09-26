@@ -15,7 +15,7 @@ ten := ((plus 5) 5)
 
 ## Entry Point
 
-Entry Point is a special binding inside of a Morganey module that has a special name (let it be `main`). This special name should be bound to a function that takes one argument.
+Entry Point is a special binding inside of a Morganey module that has a special name (let it be `main`). This special name should be bound to an expression that represents the program.
 
 Example:
 
@@ -24,12 +24,12 @@ Example:
 
 load math.arithmetic
 
-main := (\input . <...>)
+main := <lambda-term>
 ```
 
 ## Input Stream
 
-Input Stream, it's a lazy evaluating Church pair encoded list of Church encoded numbers. This Stream represents the Standard Input of the program. The Morganey interpreter is responsible for constructing this list on the fly. The Morganey program can access this Stream only via argument of the Entry Point.
+Input Stream, it's a lazy evaluating Church pair encoded list of Church encoded numbers. This Stream represents the Standard Input of the program. The Morganey interpreter is responsible for constructing this list on the fly. The Morganey program can access this Stream only via global `input` binding which is injected into the scope of the program by the interpreter.
 
 ## Program Execution
 
@@ -46,9 +46,11 @@ The interpreter traverses the Load Graph and collects all of the available bindi
 ((\binding-var2 .
 ((\binding-var3 .
 <...>
-((\input . <...>) <input-stream>) // <-- Entry Point term
-<...>
-)
+((\input .          // <-- Input Binding
+<...>               // <-- Entry Point 
+) 
+<input-stream>)
+<...>)
 binding-value3))
 binding-value2))
 binding-value1)
@@ -67,7 +69,7 @@ a
 ```
 load prelude
 
-main := (\input . ((PLUS input) 2))
+main := plus input 2
 ```
 
 - Execute with
